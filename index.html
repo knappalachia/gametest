@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17352b">
+  <title>Choir Ops — Christmas Party Missions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Choir Ops home">
+        <span class="brand-mark">✳</span>
+        <span>CHOIR <b>OPS</b></span>
+      </a>
+      <div class="topbar-right">
+        <span class="status-dot"></span><span class="status-label">PARTY MODE</span>
+      </div>
+    </header>
+
+    <main id="app" class="main-content">
+      <section id="welcome-screen" class="welcome-screen panel">
+        <p class="eyebrow">A TOP-SECRET CHRISTMAS OPERATION</p>
+        <h1>Welcome to<br><span>Choir Ops.</span></h1>
+        <p class="intro-copy">Your mission, should you choose to accept it: make the Christmas party a little more interesting.</p>
+        <form id="join-form" class="join-form">
+          <label for="player-name">YOUR NAME</label>
+          <input id="player-name" name="player-name" type="text" maxlength="32" autocomplete="name" placeholder="Enter your name" required>
+          <button class="button button-primary" type="submit">Get my assignments <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="fine-print">No accounts. No leaderboard. Your score lives on this device.</p>
+      </section>
+
+      <section id="game-screen" class="game-screen hidden">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">AGENT STATUS: ACTIVE</p>
+            <h1>Hey, <span id="player-greeting">Agent</span>.</h1>
+          </div>
+          <div class="score-chip"><span id="header-score">0</span><small>POINTS</small></div>
+        </div>
+
+        <nav class="tabs" aria-label="Game navigation">
+          <button class="tab active" data-tab="missions" type="button">Missions <span id="mission-count">3</span></button>
+          <button class="tab" data-tab="profile" type="button">My profile</button>
+        </nav>
+
+        <section id="missions-panel" class="tab-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR CURRENT OBJECTIVES</p><h2>Active missions</h2></div>
+            <span class="subtle-count" id="slots-label">3 assignments</span>
+          </div>
+          <div id="mission-list" class="mission-list"></div>
+          <p class="small-note">Complete a mission in real life, then report back here. The honor system is in effect.</p>
+        </section>
+
+        <section id="profile-panel" class="tab-panel hidden">
+          <div class="section-heading"><div><p class="eyebrow">YOUR FIELD RECORD</p><h2>Agent profile</h2></div></div>
+          <div class="stats-grid">
+            <div class="stat-card"><strong id="profile-score">0</strong><span>Total points</span></div>
+            <div class="stat-card"><strong id="profile-completed">0</strong><span>Missions done</span></div>
+            <div class="stat-card"><strong id="profile-rare">0</strong><span>Rare missions</span></div>
+          </div>
+          <div class="history-heading"><h3>Completed missions</h3><span id="history-count">0 total</span></div>
+          <div id="history-list" class="history-list"></div>
+          <button id="export-button" class="button button-secondary full-width" type="button">Export my scorecard</button>
+          <p class="small-note">Your scorecard is saved on this device. Show this screen to the host at the end of the evening.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer"><span>CHOIR OPS // DECEMBER</span><span>KEEP IT SECRET. KEEP IT SILLY.</span></footer>
+  </div>
+
+  <dialog id="complete-dialog" class="mission-dialog">
+    <form method="dialog" id="complete-form">
+      <p class="eyebrow">MISSION REPORT</p>
+      <h2>Well, well, well.</h2>
+      <p id="confirmation-copy">Are you sure you completed this mission?</p>
+      <div class="briefing-note"><span>FIELD INSTRUCTION</span>After you mark this complete, explain to someone nearby how you pulled it off. No need to reveal the whole operation.</div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" value="cancel">Not yet</button>
+        <button class="button button-primary" id="confirm-complete" value="confirm">Mission accomplished</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="toast-dialog" class="toast-dialog">
+    <div class="toast-content"><span class="toast-star">✦</span><p class="eyebrow">MISSION COMPLETE</p><h2 id="toast-title">Excellent work.</h2><p id="toast-message">Points added to your record.</p><button id="toast-close" class="button button-primary" type="button">On to the next</button></div>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
